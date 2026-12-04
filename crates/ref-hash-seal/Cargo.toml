@@ -1,0 +1,13 @@
+[package]
+name = "ref-hash-seal"
+version = "1.0.0"
+edition = "2021"
+description = "Reference content-sealing organelle (sha256)"
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+organelle-manifest = { workspace = true }
+organelle-host = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

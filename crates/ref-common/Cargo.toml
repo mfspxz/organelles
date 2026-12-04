@@ -1,0 +1,23 @@
+[package]
+name = "ref-common"
+version = "1.0.0"
+edition = "2021"
+description = "The call kit: the time, receipt-sink, and async-transport machinery every HTTPS-calling reference organelle needs, implemented exactly…"
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+# callkit's async transport seam rides org-026's transport types.
+# default-features = false: ref-common needs the client API only,
+# not the transport's own organelle surface.
+ref-https-transport = { path = "../ref-https-transport", default-features = false }
+
+# Wasm clock for callkit's time helpers: wasm32-unknown-unknown has
+# no std clock (SystemTime / Instant trap with `unreachable` —
+# proven 2026-11-23), so the host Date is the clock on that
+# target — the same resolution the consuming crates used before
+# the kit was consolidated here (N-12, 2026-11-27).
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+js-sys = "0.3"

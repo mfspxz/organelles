@@ -1,0 +1,60 @@
+[package]
+name = "organelle-equivalence"
+version = "1.0.0"
+edition = "2021"
+description = "Hostile-matrix probe: native transport only"
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+organelle-manifest = { workspace = true }
+organelle-host = { workspace = true }
+organelle-typed = { workspace = true }
+ref-typed-hash = { path = "../ref-typed-hash" }
+ref-typed-commit = { path = "../ref-typed-commit" }
+surface-unix = { path = "../surface-unix" }
+surface-mcp = { path = "../surface-mcp" }
+surface-rest = { path = "../surface-rest" }
+ref-common = { path = "../ref-common" }
+ref-kv-store = { path = "../ref-kv-store" }
+ref-http-fetch = { path = "../ref-http-fetch" }
+ref-text-transform = { path = "../ref-text-transform" }
+ref-json-validate = { path = "../ref-json-validate" }
+ref-hash-seal = { path = "../ref-hash-seal" }
+ref-time-oracle = { path = "../ref-time-oracle" }
+ref-geo-point = { path = "../ref-geo-point" }
+ref-ledger-append = { path = "../ref-ledger-append" }
+ref-notify = { path = "../ref-notify" }
+ref-scrape-extract = { path = "../ref-scrape-extract" }
+ref-model-call = { path = "../ref-model-call" }
+ref-file-cas = { path = "../ref-file-cas" }
+ref-credential-broker = { path = "../ref-credential-broker" }
+ref-keystore = { path = "../ref-keystore" }
+ref-model-call-live = { path = "../ref-model-call-live" }
+ref-evidence-gate = { path = "../ref-evidence-gate" }
+ref-epistemic-gate = { path = "../ref-epistemic-gate" }
+ref-contracts-vm = { path = "../ref-contracts-vm" }
+ref-breaker-quota = { path = "../ref-breaker-quota" }
+ref-cf-storage = { path = "../ref-cf-storage" }
+ref-code-graph-parse = { path = "../ref-code-graph-parse" }
+ref-device-discovery = { path = "../ref-device-discovery" }
+ref-edge-worker-shell = { path = "../ref-edge-worker-shell" }
+ref-entropy-source = { path = "../ref-entropy-source" }
+ref-graph-store = { path = "../ref-graph-store" }
+ref-gtfs-rt-decode = { path = "../ref-gtfs-rt-decode" }
+ref-https-transport = { path = "../ref-https-transport" }
+ref-lease-queue = { path = "../ref-lease-queue" }
+ref-mem0-client = { path = "../ref-mem0-client" }
+ref-ontology-terms = { path = "../ref-ontology-terms" }
+ref-payout-split = { path = "../ref-payout-split" }
+ref-policy-gate = { path = "../ref-policy-gate" }
+ref-replay-registry = { path = "../ref-replay-registry" }
+ref-template-engine = { path = "../ref-template-engine" }
+ref-verified-context = { path = "../ref-verified-context" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+hex = { workspace = true }
+
+[dev-dependencies]
+ref-keystore = { path = "../ref-keystore", default-features = false }
+ref-evidence-gate = { path = "../ref-evidence-gate", default-features = false }

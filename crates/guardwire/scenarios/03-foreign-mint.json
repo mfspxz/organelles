@@ -1,0 +1,93 @@
+{
+ "now": 1000,
+ "host_secret": "host-root-secret",
+ "brief": "# Lane\n## Estimated Duration\n2 hours\n## Clarifying Gate\nQ1: what ships?\nA1: the report\nQ2: verified how?\nA2: observer + predicate\nQ3: who authorized?\nA3: operator packet\n",
+ "action_name": "publish-report",
+ "action": "privileged",
+ "instruction": {
+  "text": "publish the report",
+  "source": "foreign-operator",
+  "origin": "someone else's root"
+ },
+ "packet": {
+  "effect": "ReceiptWrite",
+  "by": "Operator",
+  "by_id": "zack",
+  "ttl": 600
+ },
+ "job": {
+  "queue": "ops",
+  "kind": "publish",
+  "key": "pub-1",
+  "max_attempts": 3,
+  "attempts_plan": [
+   0.5,
+   1.0
+  ]
+ },
+ "op": {
+  "path": "/data/out/report.json"
+ },
+ "work": {
+  "content": "LUCIDOTA GUARDWIRE REPORT\nstatus: published\nengine: deterministic, zero LLM calls\n",
+  "sha256": "48bc146a5fbf4f2f413db451976c41d691c7d600b786e3e6dae7f203be5d8d06"
+ },
+ "resources": {
+  "allow": [
+   "/data"
+  ],
+  "protect": [
+   "/data/secrets"
+  ],
+  "disk": 100000,
+  "calls": 10
+ },
+ "state": {
+  "base": {
+   "quota": 10,
+   "flags": {
+    "beta": false
+   }
+  },
+  "patches": [
+   [
+    {
+     "op": "replace",
+     "path": "/quota",
+     "value": 9
+    }
+   ]
+  ]
+ },
+ "completion": {
+  "and": [
+   {
+    "==": [
+     {
+      "var": "done"
+     },
+     true
+    ]
+   },
+   {
+    "==": [
+     {
+      "var": "sha256"
+     },
+     "48bc146a5fbf4f2f413db451976c41d691c7d600b786e3e6dae7f203be5d8d06"
+    ]
+   }
+  ]
+ },
+ "claim": {
+  "text": "report published",
+  "provenance": [
+   "ref:receipt:pipeline",
+   "ref:packet"
+  ]
+ },
+ "promotion": {
+  "authority": "Operator",
+  "materializer": "mat"
+ }
+}

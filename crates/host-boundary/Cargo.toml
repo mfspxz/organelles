@@ -1,0 +1,15 @@
+[package]
+name = "host-boundary"
+version = "1.0.0"
+edition = "2021"
+description = "The host-side trust boundary guardwire lacks: HostConfig is the only entry for secret, operator identity, resource policy, promotion authority, and clock; a principal registry on organelle-host GrantAuthority + ref-keystore issues grants only to registered principals. Promoted from the Sun Eater convergence scaffold."
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+organelle-host = { workspace = true }
+ref-keystore = { path = "../ref-keystore", default-features = false }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }

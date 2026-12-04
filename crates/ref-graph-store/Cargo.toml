@@ -1,0 +1,31 @@
+[package]
+name = "ref-graph-store"
+version = "1.0.0"
+edition = "2021"
+description = "Typed triple store with ternary state (proven/claimed/unknown), provenance,  and validity intervals on every assertion; point lookup, predicate scan,  one-hop and bounded traversal, temporal filtering; no query returns a bare  fact stripped of state or provenance"
+license.workspace = true
+repository.workspace = true
+
+[features]
+default = ["organelle"]
+# The Organelle trait surface.  Consumers that only want the pure
+# graph API turn this off (default-features = false) so no
+# host/manifest deps enter their graph — the same discipline as
+# ref-entropy-source through ref-breaker-quota.
+organelle = ["dep:organelle-manifest", "dep:organelle-host"]
+# SQLite storage backend (rusqlite, bundled — the estate's native
+# practice).  Native-only: the dependency is target-gated below and
+# the backend module is cfg-gated out on wasm32, where storage is
+# the host's problem (D1/KV adapters compose over the Store trait).
+sqlite = ["dep:rusqlite"]
+
+[dependencies]
+organelle-manifest = { workspace = true, optional = true }
+organelle-host = { workspace = true, optional = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+rusqlite = { version = "0.32", features = ["bundled"], optional = true }

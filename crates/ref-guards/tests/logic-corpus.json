@@ -1,0 +1,1293 @@
+[
+ {
+  "rule": {
+   "var": "a"
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": 5
+ },
+ {
+  "rule": {
+   "var": "pie.filling"
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": "apple"
+ },
+ {
+  "rule": {
+   "var": [
+    "missing",
+    "fallback"
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": "fallback"
+ },
+ {
+  "rule": {
+   "var": "items.1"
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": 2
+ },
+ {
+  "rule": {
+   "==": [
+    {
+     "var": "a"
+    },
+    5
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": true
+ },
+ {
+  "rule": {
+   "!=": [
+    {
+     "var": "a"
+    },
+    5
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": false
+ },
+ {
+  "rule": {
+   "===": [
+    {
+     "var": "a"
+    },
+    "5"
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": false
+ },
+ {
+  "rule": {
+   "==": [
+    {
+     "var": "a"
+    },
+    "5"
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": true
+ },
+ {
+  "rule": {
+   ">": [
+    {
+     "var": "a"
+    },
+    {
+     "var": "b"
+    }
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": true
+ },
+ {
+  "rule": {
+   "<=": [
+    3,
+    {
+     "var": "a"
+    },
+    10
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": true
+ },
+ {
+  "rule": {
+   "<=": [
+    30,
+    {
+     "var": "a"
+    },
+    10
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": false
+ },
+ {
+  "rule": {
+   "and": [
+    {
+     ">": [
+      {
+       "var": "a"
+      },
+      0
+     ]
+    },
+    {
+     "<": [
+      {
+       "var": "a"
+      },
+      10
+     ]
+    }
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": true
+ },
+ {
+  "rule": {
+   "or": [
+    {
+     ">": [
+      {
+       "var": "a"
+      },
+      100
+     ]
+    },
+    {
+     "<": [
+      {
+       "var": "a"
+      },
+      10
+     ]
+    }
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": true
+ },
+ {
+  "rule": {
+   "!": [
+    {
+     "var": "flag"
+    }
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": false
+ },
+ {
+  "rule": {
+   "if": [
+    {
+     ">": [
+      {
+       "var": "a"
+      },
+      10
+     ]
+    },
+    "big",
+    {
+     "<": [
+      {
+       "var": "a"
+      },
+      3
+     ]
+    },
+    "small",
+    "mid"
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": "mid"
+ },
+ {
+  "rule": {
+   "if": [
+    {
+     ">": [
+      {
+       "var": "a"
+      },
+      1
+     ]
+    },
+    "big",
+    "small"
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": "big"
+ },
+ {
+  "rule": {
+   "+": [
+    {
+     "var": "a"
+    },
+    {
+     "var": "b"
+    },
+    3
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": 10
+ },
+ {
+  "rule": {
+   "-": [
+    {
+     "var": "a"
+    },
+    {
+     "var": "b"
+    }
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": 3
+ },
+ {
+  "rule": {
+   "-": [
+    {
+     "var": "b"
+    }
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": -2
+ },
+ {
+  "rule": {
+   "*": [
+    {
+     "var": "a"
+    },
+    {
+     "var": "b"
+    }
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": 10
+ },
+ {
+  "rule": {
+   "/": [
+    {
+     "var": "a"
+    },
+    {
+     "var": "b"
+    }
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": 2.5
+ },
+ {
+  "rule": {
+   "%": [
+    {
+     "var": "a"
+    },
+    {
+     "var": "b"
+    }
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": 1
+ },
+ {
+  "rule": {
+   "max": [
+    {
+     "var": "a"
+    },
+    {
+     "var": "b"
+    },
+    9
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": 9
+ },
+ {
+  "rule": {
+   "min": [
+    {
+     "var": "a"
+    },
+    {
+     "var": "b"
+    },
+    9
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": 2
+ },
+ {
+  "rule": {
+   "in": [
+    "cat",
+    {
+     "var": "name"
+    }
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": true
+ },
+ {
+  "rule": {
+   "in": [
+    2,
+    {
+     "var": "items"
+    }
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": true
+ },
+ {
+  "rule": {
+   "in": [
+    9,
+    {
+     "var": "items"
+    }
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": false
+ },
+ {
+  "rule": {
+   "cat": [
+    "taco",
+    "-",
+    "cat"
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": "taco-cat"
+ },
+ {
+  "rule": {
+   "substr": [
+    {
+     "var": "name"
+    },
+    5,
+    3
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": "cat"
+ },
+ {
+  "rule": {
+   "substr": [
+    {
+     "var": "name"
+    },
+    -3
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": "cat"
+ },
+ {
+  "rule": {
+   "merge": [
+    [
+     1,
+     2
+    ],
+    [
+     3
+    ],
+    4
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "rule": {
+   "missing": [
+    "a",
+    "zzz",
+    "pie.filling"
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": [
+   "zzz"
+  ]
+ },
+ {
+  "rule": {
+   "missing_some": [
+    2,
+    [
+     "a",
+     "b",
+     "zzz"
+    ]
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": []
+ },
+ {
+  "rule": {
+   "missing_some": [
+    3,
+    [
+     "a",
+     "b",
+     "zzz"
+    ]
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": [
+   "zzz"
+  ]
+ },
+ {
+  "rule": {
+   "all": [
+    {
+     "var": "items"
+    },
+    {
+     ">": [
+      {
+       "var": ""
+      },
+      0
+     ]
+    }
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": true
+ },
+ {
+  "rule": {
+   "some": [
+    {
+     "var": "items"
+    },
+    {
+     ">": [
+      {
+       "var": ""
+      },
+      2
+     ]
+    }
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": true
+ },
+ {
+  "rule": {
+   "none": [
+    {
+     "var": "items"
+    },
+    {
+     ">": [
+      {
+       "var": ""
+      },
+      9
+     ]
+    }
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": true
+ },
+ {
+  "rule": {
+   "map": [
+    {
+     "var": "items"
+    },
+    {
+     "*": [
+      {
+       "var": ""
+      },
+      2
+     ]
+    }
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": [
+   2,
+   4,
+   6
+  ]
+ },
+ {
+  "rule": {
+   "filter": [
+    {
+     "var": "items"
+    },
+    {
+     ">": [
+      {
+       "var": ""
+      },
+      1
+     ]
+    }
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": [
+   2,
+   3
+  ]
+ },
+ {
+  "rule": {
+   "reduce": [
+    {
+     "var": "items"
+    },
+    {
+     "+": [
+      {
+       "var": "current"
+      },
+      {
+       "var": "accumulator"
+      }
+     ]
+    },
+    0
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": 6
+ },
+ {
+  "rule": {
+   ">": [
+    {
+     "var": "price"
+    },
+    19
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": true
+ },
+ {
+  "rule": {
+   "+": [
+    {
+     "var": "price"
+    },
+    0.01
+   ]
+  },
+  "data": {
+   "a": 5,
+   "b": 2,
+   "name": "taco cat",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "price": 19.99,
+   "empty": "",
+   "flag": true,
+   "pie": {
+    "filling": "apple",
+    "slices": 8
+   }
+  },
+  "expected": 20
+ }
+]

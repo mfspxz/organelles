@@ -1,0 +1,12 @@
+[package]
+name = "ref-guards"
+version = "1.0.0"
+edition = "2021"
+description = "Six deterministic enforcement primitives against agent failure modes: JSON-Logic predicate gate + state diff, JSON-Patch constraint replay, provenance taint guard, metamorphic invariant harness, progress guard, resource/path guard. No presets: every policy value is caller-supplied data."
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde_json = { workspace = true }
+hmac = "0.12"
+sha2 = "0.10"

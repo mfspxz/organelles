@@ -1,0 +1,24 @@
+[package]
+name = "ref-breaker-quota"
+version = "1.0.0"
+edition = "2021"
+description = "Circuit breaker + quota meter over caller-supplied configuration: failure  thresholds, counting windows, cooldown schedules, probe budgets, quota  limits and window shapes are all data stated in full by the caller;  every state transition emits a trace record carrying the counts and the  config fingerprint; ships no presets, groupings or defaults"
+license.workspace = true
+repository.workspace = true
+
+[features]
+default = ["organelle"]
+# The Organelle trait surface.  Consumers that only want the pure
+# breaker/quota API turn this off (default-features = false) so no
+# host/manifest deps enter their graph — the same discipline as
+# ref-entropy-source, ref-https-transport, ref-cf-storage,
+# ref-credential-broker, ref-policy-gate and ref-lease-queue.
+organelle = ["dep:organelle-manifest", "dep:organelle-host"]
+
+[dependencies]
+organelle-manifest = { workspace = true, optional = true }
+organelle-host = { workspace = true, optional = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }

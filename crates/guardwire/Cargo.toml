@@ -1,0 +1,12 @@
+[package]
+name = "guardwire"
+version = "1.0.0"
+edition = "2021"
+description = "guardwire — the ref-guards kernel wired into one deterministic execution path. Reads a JSON scenario, runs clarify -> replay -> packet -> taint/attest -> workflow -> resource-guarded pipeline -> claim/promotion -> chained receipts, and emits a verifiable report. Zero LLM calls, zero clock, zero randomness: time and secrets arrive as scenario data."
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+ref-guards = { path = "../ref-guards" }
+rustix = { version = "1", features = ["fs"] }
+serde_json = { workspace = true }

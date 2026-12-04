@@ -1,0 +1,20 @@
+[package]
+name = "organelle-host"
+version = "1.0.0"
+edition = "2021"
+license.workspace = true
+repository.workspace = true
+description = "org-002: parkwreck-organelle-host rebuild — registry, router, fail-closed enforcement, receipts, profiles, authority, hot-swap"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+organelle-manifest = { workspace = true }
+hmac = "=0.12.1"
+
+[dev-dependencies]
+# §7 wiring lane: pain_wiring.rs runs the AM-03/AM-10 production-path
+# acceptance tests against the real kv-store organelle.
+ref-kv-store = { path = "../ref-kv-store" }

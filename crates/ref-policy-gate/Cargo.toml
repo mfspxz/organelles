@@ -1,0 +1,24 @@
+[package]
+name = "ref-policy-gate"
+version = "1.0.0"
+edition = "2021"
+description = "Deterministic ordered hard-gate evaluator over caller-supplied policy data;  returns verdict + complete evaluation trace; ships no presets, groupings or defaults"
+license.workspace = true
+repository.workspace = true
+
+[features]
+default = ["organelle"]
+# The Organelle trait surface.  Consumers that only want the pure
+# evaluator API turn this off (default-features = false) so no
+# host/manifest deps enter their graph — the same discipline as
+# ref-entropy-source, ref-https-transport, ref-cf-storage and
+# ref-credential-broker.
+organelle = ["dep:organelle-manifest", "dep:organelle-host"]
+
+[dependencies]
+organelle-manifest = { workspace = true, optional = true }
+organelle-host = { workspace = true, optional = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }

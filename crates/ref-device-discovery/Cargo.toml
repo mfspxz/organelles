@@ -1,0 +1,22 @@
+[package]
+name = "ref-device-discovery"
+version = "1.0.0"
+edition = "2021"
+description = "Compute-device discovery: enumerate local CPU/accelerator devices and emit a signed, exportable capability advertisement file (OPERATION MITOCHONDRIA PREP 5.1)"
+license.workspace = true
+repository.workspace = true
+
+# OPERATION MITOCHONDRIA PREP 5.1 — compute-device discovery organelle.
+# Signing reuses ref-keystore's pure API (default-features = false: the
+# keystore's own organelle surface stays off; only Keystore/KeyRole are
+# consumed). ed25519-dalek is the verify side of the same library the
+# keystore signs with — no crypto is implemented in this crate.
+
+[dependencies]
+organelle-manifest = { workspace = true }
+organelle-host = { workspace = true }
+ref-keystore = { path = "../ref-keystore", default-features = false }
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+hex = { workspace = true }

@@ -1,0 +1,17 @@
+[package]
+name = "organelle-manifest"
+version = "1.0.0"
+edition = "2021"
+license.workspace = true
+repository.workspace = true
+description = "org-001: Organelle manifest schema v1 — name, version, contracts, authority, transports, receipts"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+# JSON Schema `pattern` enforcement (Sun Eater §7, AM-05): the value-domain
+# checker compiles declared patterns; regex is already a workspace-locked
+# dependency (1.13.2 in Cargo.lock), no new package enters the tree.
+regex = "1"
+sha2 = { workspace = true }
+hex = { workspace = true }
